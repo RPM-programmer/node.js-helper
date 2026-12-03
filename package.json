@@ -1,5 +1,5 @@
 {
-  "name": "nodejs-helper",
+  "name": "nodejs-hyper-helpe",
   "displayName": "Node.js Helper",
   "description": "Гипер-хелпер для разработки на Node.js: инициализация, порты, API-тестер, аудит, бенчмарк, JSDoc и поиск ошибок",
   "version": "1.0.0",
