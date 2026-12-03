@@ -1,0 +1,147 @@
+{
+  "name": "nodejs-helper",
+  "displayName": "Node.js Helper",
+  "description": "Гипер-хелпер для разработки на Node.js: инициализация, порты, API-тестер, аудит, бенчмарк, JSDoc и поиск ошибок",
+  "version": "1.0.0",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "publisher": "c-dev",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RPM-programmer/node.js-helper.git"
+  },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nodejs-helper.initProject",
+        "title": "Node.js Helper: Инициализировать и настроить проект"
+      },
+      {
+        "command": "nodejs-helper.createCrud",
+        "title": "Node.js Helper: Создать CRUD-модуль"
+      },
+      {
+        "command": "nodejs-helper.projectStats",
+        "title": "Node.js Helper: Статистика проекта"
+      },
+      {
+        "command": "nodejs-helper.checkDeps",
+        "title": "Node.js Helper: Сканировать зависимости на обновления"
+      },
+      {
+        "command": "nodejs-helper.securityAudit",
+        "title": "Node.js Helper: Аудит безопасности (npm audit)"
+      },
+      {
+        "command": "nodejs-helper.cleanModules",
+        "title": "Node.js Helper: Вес и очистка node_modules"
+      },
+      {
+        "command": "nodejs-helper.jsonToJsdoc",
+        "title": "Node.js Helper: Конвертировать JSON в JSDoc"
+      },
+      {
+        "command": "nodejs-helper.convertModules",
+        "title": "Node.js Helper: Конвертировать require ↔ import"
+      },
+      {
+        "command": "nodejs-helper.benchmarkCode",
+        "title": "Node.js Helper: Замерить скорость кода (Бенчмарк)"
+      },
+      {
+        "command": "nodejs-helper.cleanLogs",
+        "title": "Node.js Helper: Найти и удалить console.log"
+      },
+      {
+        "command": "nodejs-helper.httpStatuses",
+        "title": "Node.js Helper: Справочник HTTP-статусов"
+      },
+      {
+        "command": "nodejs-helper.insertCron",
+        "title": "Node.js Helper: Вставить Cron-расписание"
+      },
+      {
+        "command": "nodejs-helper.selectPort",
+        "title": "Node.js Helper: Выбрать порт для сервера"
+      },
+      {
+        "command": "nodejs-helper.checkEnv",
+        "title": "Node.js Helper: Проверить .env и .env.example"
+      },
+      {
+        "command": "nodejs-helper.generateSecret",
+        "title": "Node.js Helper: Сгенерировать секретный ключ / UUID"
+      },
+      {
+        "command": "nodejs-helper.switchNodeVersion",
+        "title": "Node.js Helper: Переключить версию Node.js (NVM)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "nodejs-helper.createCrud",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "nodejs-helper.benchmarkCode",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        },
+        {
+          "command": "nodejs-helper.jsonToJsdoc",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "nodejs-helper-sidebar",
+          "title": "Node.js Helper",
+          "icon": "resources/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "nodejs-helper-sidebar": [
+        {
+          "id": "nodejs-helper-menu",
+          "name": "Инструменты Node.js",
+          "icon": ""
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "dependencies": {
+    "eslint": "^10.16.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.146.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
